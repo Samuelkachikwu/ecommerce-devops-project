@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "samuel456/ecommerce-app:${v1.0.0}"
+        DOCKER_IMAGE = "samuel456/ecommerce-app:${VERSION}"
         DOCKER_LATEST = "samuel456/ecommerce-app:latest"
     }
 
@@ -21,7 +21,7 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                sh 'docker run --rm $DOCKER_IMAGE python manage.py test || true'
+                sh 'docker run --rm $DOCKER_IMAGE python manage.py test
             }
         }
 
