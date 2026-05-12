@@ -66,7 +66,7 @@ pipeline {
 
     post {
         success {
-            echo "✅ Pipeline succeeded. App running at http://$(curl -s ifconfig.me):8080"
+            echo "✅ Pipeline succeeded. App running on port 8080"
         }
         failure {
             echo "❌ Pipeline failed."
