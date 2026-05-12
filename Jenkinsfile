@@ -20,10 +20,12 @@ pipeline {
         }
 
         stage('Run Tests') {
-            steps {
-                sh 'docker run --rm $DOCKER_IMAGE python manage.py test
-            }
-        }
+    steps {
+        sh '''
+        docker run --rm $DOCKER_IMAGE python manage.py test
+        '''
+    }
+}
 
         stage('Login to DockerHub') {
             steps {
